@@ -841,13 +841,18 @@ namespace CrossLink
             string prefix = AddressableConfig.GetConfig().GetPrefix();
             HashSet<string> replaceableCharacters = null;
             ReplaceableCharacterConfig replaceableCharacterConfig = ReplaceableCharacterConfig.GetConfig();
-            if (replaceableCharacterConfig != null && replaceableCharacterConfig.characters != null)
+            if (replaceableCharacterConfig != null &&
+                (replaceableCharacterConfig.characters != null || replaceableCharacterConfig.memeCharacters != null))
             {
-                replaceableCharacters = new HashSet<string>(replaceableCharacterConfig.characters);
+                replaceableCharacters = new HashSet<string>(System.StringComparer.Ordinal);
+                if (replaceableCharacterConfig.characters != null)
+                    replaceableCharacters.UnionWith(replaceableCharacterConfig.characters);
+                if (replaceableCharacterConfig.memeCharacters != null)
+                    replaceableCharacters.UnionWith(replaceableCharacterConfig.memeCharacters);
             }
             else
             {
-                Debug.LogWarning("ReplaceableCharacterConfig characters is missing, skip replaceRole spell check.");
+                Debug.LogWarning("ReplaceableCharacterConfig has no character lists; skipping replaceRole spell check.");
             }
 
             GameObject rolePrefabForCharacterBuilder = null;
@@ -948,7 +953,7 @@ namespace CrossLink
                             if (!replaceableCharacters.Contains(replaceRole))
                             {
                                 Debug.LogWarning("The replaceRole: " + replaceRole + " in RoleModInfo: " + item.roleName +
-                                    " is not in ReplaceableCharacterConfig.characters, please check whether it is misspelled.");
+                                    " is not in the replacement character catalog, please check whether it is misspelled.");
                             }
                         }
                     }
