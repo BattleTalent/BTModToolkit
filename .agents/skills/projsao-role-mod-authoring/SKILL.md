@@ -70,6 +70,7 @@ For that automatic-source path, set required Humanoid importer options without c
    Assets/Build/<ModName>/
      Audio/
      Config/<ModName>.asset
+     CharacterProfiles/   # AIPreset, RetargetProfile, GenericRagdollProfile
      ICon/<ModName>.png
      Role/<ModName>.prefab
      Anim/                 # optional custom controller
@@ -125,7 +126,7 @@ Use this section only when the Role needs behavior beyond the replaced character
 
 1. Put custom clips in a Resources-relative folder such as `Assets/Resources/<ModName>/Anim`. Copy `ModProj/Assets/Toolkit/CharacterAnimator/Goblin.controller` into the mod's `Anim/` folder and rename the copy; do not edit the shared controller.
 2. Create `ActionData` assets under the mod's `Action/` folder. Configure timelines using the Inspector tooltips. For combined actions, set `combineList` and run **OutputCombine**, then inspect the generated timelines rather than editing serialized data.
-3. Create an `AIPreset` in `Config/`:
+3. Create an `AIPreset` in `CharacterProfiles/` (address prefix `Character/Profiles/`):
 
    - Assign the copied controller.
    - Fill `aiActions`, plus `dodgeActions`, `wakeupActions`, and `cooldownSlots` only as needed.

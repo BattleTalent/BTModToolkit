@@ -39,6 +39,7 @@ namespace CrossLink
         { "UI", "UI/" },
         { "BrokenArmor", "Character/BrokenArmor/"},
         { "ArmorProfile", "Character/ArmorProfile/"},
+        { "CharacterProfiles", "Character/Profiles/"},
         { "Action", "Action/"},
     };
 

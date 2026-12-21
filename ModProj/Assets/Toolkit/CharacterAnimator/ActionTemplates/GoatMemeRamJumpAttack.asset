@@ -1,0 +1,271 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a5a13aec27b91c458e3ba9321714c77, type: 3}
+  m_Name: GoatMemeRamJumpAttack
+  m_EditorClassIdentifier: 
+  performRangeMin: 0
+  performRangeMax: 10
+  haveAtkIntention: 1
+  isRangeAtk: 0
+  atkTimeLen: 6.667
+  timeLen: 6.667
+  ignoreDynamicSpeed: 0
+  ignoreRagdollProfile: 1
+  switchAtkOption: 0
+  combineList: []
+  timelines:
+  - prepareTime: 0
+    startTime: 0
+    endTime: 1.5
+    actionDatas:
+    - id: 0
+  - prepareTime: 0
+    startTime: 1.5
+    endTime: 5.5
+    actionDatas:
+    - id: 1
+    - id: 2
+    - id: 3
+  - prepareTime: 0
+    startTime: 5.5
+    endTime: 6.667
+    actionDatas:
+    - id: 4
+  - prepareTime: 0
+    startTime: 1.6
+    endTime: 6.667
+    actionDatas:
+    - id: 5
+  - prepareTime: 0
+    startTime: 1.6
+    endTime: 5.5
+    actionDatas:
+    - id: 6
+  - prepareTime: 0
+    startTime: 5.55
+    endTime: 6.25
+    actionDatas:
+    - id: 7
+  - prepareTime: 0
+    startTime: 6.25
+    endTime: 6.667
+    actionDatas:
+    - id: 8
+  references:
+    version: 1
+    00000000:
+      type: {class: ActionAnimData, ns: CrossLink, asm: Assembly-CSharp}
+      data:
+        slotId: 0
+        animName: Angry2
+        animLayer: 0
+        crossfadeTime: 0.1
+        timeScale: 1.5
+        customLayoutLen: 0
+        motionTimeOffset: 0
+        rootMotion: 
+        loopMotion: 0
+        moveType: 0
+        turnStartAngle: 0
+        turnStopAngle: 0
+        turnSpeedMlp: 0
+        rotateSpeed: -1
+        unknockable: 0
+        applyHeadAnim: 0
+        applyLeftFingerAnim: 0
+        applyRightFingerAnim: 0
+        motionScale: 1
+        trackPosBeginTime: 0.5
+        trackPosTime: 0.5
+        ignorePosBeginTime: 0
+        ignorePosTime: 0.5
+        trackRotBeginTime: 0.5
+        trackRotTime: 0.5
+        ignoreRotTime: 0
+        ignoreProfile: 0
+        trackLinearAnchorPoint: {x: 0, y: 0, z: 1.5}
+        trackAngularAnchorPoint: {x: 0, y: 0, z: 0}
+        linearTrackPointFloatingRangeMin: {x: 0, y: 0, z: 0}
+        linearTrackPointFloatingRangeMax: {x: 0, y: 0, z: 0}
+        jointUpdateDisabledTime: 0
+        jointUpdateDisabledStopTime: 0
+        checkCancelDis: 0
+    00000001:
+      type: {class: ActionAnimData, ns: CrossLink, asm: Assembly-CSharp}
+      data:
+        slotId: 1
+        animName: Run_RM
+        animLayer: 0
+        crossfadeTime: 0.1
+        timeScale: 1
+        customLayoutLen: 0
+        motionTimeOffset: 0
+        rootMotion: 
+        loopMotion: 1
+        moveType: 0
+        turnStartAngle: 10
+        turnStopAngle: 10
+        turnSpeedMlp: 0
+        rotateSpeed: -1
+        unknockable: 0
+        applyHeadAnim: 0
+        applyLeftFingerAnim: 0
+        applyRightFingerAnim: 0
+        motionScale: 1
+        trackPosBeginTime: 0
+        trackPosTime: 0.010000229
+        ignorePosBeginTime: 0
+        ignorePosTime: 0.010000229
+        trackRotBeginTime: 0
+        trackRotTime: 0.010000229
+        ignoreRotTime: 0.010000229
+        ignoreProfile: 0
+        trackLinearAnchorPoint: {x: 0, y: 0, z: 0}
+        trackAngularAnchorPoint: {x: 0, y: 0, z: 0}
+        linearTrackPointFloatingRangeMin: {x: 0, y: 0, z: 0}
+        linearTrackPointFloatingRangeMax: {x: 0, y: 0, z: 0}
+        jointUpdateDisabledTime: 0
+        jointUpdateDisabledStopTime: 0
+        checkCancelDis: 0
+    00000002:
+      type: {class: ActionCombatData, ns: CrossLink, asm: Assembly-CSharp}
+      data:
+        slotId: 2
+        hitbackDis: 5
+        blockAction: 100
+        beHeavyBlockable: 0
+        heldBlockSupport: 0
+        notDizzyProb: 0
+        disarmAttackPob: 0
+        stuckAction: 0
+        hitDmgAdd: 0
+        muscleNames:
+        - RWeapon
+        blockAnimsRandom:
+        - GetHit
+        blockAnimConfig: 1
+        heavyBlockAnimsRandom:
+        - GetHit
+        useCustomProfile: 0
+        triggerCombatEvent: 0
+        pushingWeaponEnabled: 0
+    00000003:
+      type: {class: ActionSoundData, ns: CrossLink, asm: Assembly-CSharp}
+      data:
+        slotId: 3
+        pos:
+          boneName: Head
+          follow: 1
+          baseOnLocal: 0
+          pos: {x: 0, y: 0, z: 0}
+          dir: {x: 0, y: 0, z: 1}
+          up: {x: 0, y: 1, z: 0}
+          weaponPos: 0
+        delayToPlay: 0
+        loop: 0
+        sound:
+          templateName: 
+          soundNames: []
+          vol: 0.8
+          volRandomRange: 0
+          pitchMax: 1
+          pitchMin: 0.8
+        roleSound: 2
+    00000004:
+      type: {class: ActionAnimData, ns: CrossLink, asm: Assembly-CSharp}
+      data:
+        slotId: 4
+        animName: RamAttack
+        animLayer: 0
+        crossfadeTime: 0.1
+        timeScale: 1
+        customLayoutLen: 0
+        motionTimeOffset: 0
+        rootMotion: 
+        loopMotion: 0
+        moveType: 0
+        turnStartAngle: 10
+        turnStopAngle: 10
+        turnSpeedMlp: 1
+        rotateSpeed: -1
+        unknockable: 0
+        applyHeadAnim: 0
+        applyLeftFingerAnim: 0
+        applyRightFingerAnim: 0
+        motionScale: 1
+        trackPosBeginTime: 0
+        trackPosTime: -1
+        ignorePosBeginTime: 0
+        ignorePosTime: 0
+        trackRotBeginTime: 0
+        trackRotTime: -1
+        ignoreRotTime: 0
+        ignoreProfile: 0
+        trackLinearAnchorPoint: {x: 0, y: 0, z: 0}
+        trackAngularAnchorPoint: {x: 0, y: 0, z: 0}
+        linearTrackPointFloatingRangeMin: {x: 0, y: 0, z: 0}
+        linearTrackPointFloatingRangeMax: {x: 0, y: 0, z: 0}
+        jointUpdateDisabledTime: 0
+        jointUpdateDisabledStopTime: 0
+        checkCancelDis: 0
+    00000005:
+      type: {class: ActionEventData, ns: CrossLink, asm: Assembly-CSharp}
+      data:
+        slotId: 5
+        eventName: HeadAtk
+        customValues: []
+        isSceneEvent: 0
+        triggerOnEnter: 0
+    00000006:
+      type: {class: ActionEventData, ns: CrossLink, asm: Assembly-CSharp}
+      data:
+        slotId: 6
+        eventName: DashAtk
+        customValues:
+        - 3.9
+        - 0.75
+        - 2
+        isSceneEvent: 0
+        triggerOnEnter: 0
+    00000007:
+      type: {class: ActionEventData, ns: CrossLink, asm: Assembly-CSharp}
+      data:
+        slotId: 6
+        eventName: DashAtk
+        customValues:
+        - 0.7
+        - 0.75
+        - 2
+        isSceneEvent: 0
+        triggerOnEnter: 0
+    00000008:
+      type: {class: ActionCombatData, ns: CrossLink, asm: Assembly-CSharp}
+      data:
+        slotId: 7
+        hitbackDis: 2
+        blockAction: 100
+        beHeavyBlockable: 0
+        heldBlockSupport: 0
+        notDizzyProb: 0
+        disarmAttackPob: 0
+        stuckAction: 0
+        hitDmgAdd: 0
+        muscleNames:
+        - RWeapon
+        blockAnimsRandom:
+        - GetHit
+        blockAnimConfig: 1
+        heavyBlockAnimsRandom:
+        - GetHit
+        useCustomProfile: 0
+        triggerCombatEvent: 0
+        pushingWeaponEnabled: 0
