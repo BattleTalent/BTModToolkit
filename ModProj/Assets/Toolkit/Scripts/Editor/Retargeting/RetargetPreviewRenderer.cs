@@ -12,7 +12,8 @@ namespace CrossLink.EditorTools.Retargeting
         readonly PreviewRenderUtility preview = new PreviewRenderUtility();
         Vector2 orbit = new Vector2(22, 145);
         Vector2 mouseDown;
-        float zoom = 1;
+        float sourceZoom = 1;
+        float targetZoom = 1;
         bool dragging;
         int mouseControl;
 
@@ -34,7 +35,25 @@ namespace CrossLink.EditorTools.Retargeting
         public void ResetView()
         {
             orbit = new Vector2(22, 145);
-            zoom = 1;
+            sourceZoom = 1;
+            targetZoom = 1;
+        }
+
+        internal float ZoomFor(bool source)
+        {
+            return source ? sourceZoom : targetZoom;
+        }
+
+        internal void AdjustZoom(bool source, float deltaY)
+        {
+            float next = Mathf.Clamp(ZoomFor(source) * Mathf.Exp(deltaY * 0.06f), 0.15f, 8);
+            if (source) sourceZoom = next;
+            else targetZoom = next;
+        }
+
+        internal static float ViewRadius(Bounds bounds)
+        {
+            return Mathf.Max(0.1f, bounds.extents.magnitude);
         }
 
         public string Draw(Rect rect, RetargetPreviewSession session, bool source,
@@ -45,7 +64,7 @@ namespace CrossLink.EditorTools.Retargeting
             string picked = null;
             if (rect.Contains(current.mousePosition) && current.type == EventType.ScrollWheel)
             {
-                zoom = Mathf.Clamp(zoom * Mathf.Exp(current.delta.y * 0.06f), 0.15f, 8);
+                AdjustZoom(source, current.delta.y);
                 GUI.changed = true;
                 current.Use();
             }
@@ -71,8 +90,7 @@ namespace CrossLink.EditorTools.Retargeting
             }
 
             ConfigureCamera(rect, session, source);
-            float radius = Mathf.Max(0.1f,
-                Mathf.Max(session.SourceBounds.extents.magnitude, session.TargetBounds.extents.magnitude));
+            float radius = ViewRadius(source ? session.SourceBounds : session.TargetBounds);
 
             if (current.type == EventType.Repaint)
             {
@@ -135,12 +153,11 @@ namespace CrossLink.EditorTools.Retargeting
         void ConfigureCamera(Rect rect, RetargetPreviewSession session, bool source)
         {
             var bounds = source ? session.SourceBounds : session.TargetBounds;
-            float radius = Mathf.Max(session.SourceBounds.extents.magnitude, session.TargetBounds.extents.magnitude);
-            radius = Mathf.Max(0.1f, radius);
+            float radius = ViewRadius(bounds);
             preview.camera.aspect = Mathf.Max(0.1f, rect.width / Mathf.Max(1, rect.height));
             float verticalHalfFov = preview.camera.fieldOfView * 0.5f * Mathf.Deg2Rad;
             float halfFov = Mathf.Min(verticalHalfFov, Mathf.Atan(Mathf.Tan(verticalHalfFov) * preview.camera.aspect));
-            float distance = radius / Mathf.Sin(halfFov) * 1.15f * zoom;
+            float distance = radius / Mathf.Sin(halfFov) * 1.15f * ZoomFor(source);
             Quaternion rotation = Quaternion.Euler(orbit.x, orbit.y, 0);
             preview.camera.transform.position = bounds.center + rotation * new Vector3(0, 0, -distance);
             preview.camera.transform.rotation = rotation;

@@ -317,8 +317,6 @@ namespace CrossLink
         [Header("Generic Only - Retargeting")]
         [Tooltip("Runtime RetargetProfile name, for example WMD_DogRetargetProfile. Loaded from Character/Profiles/ at runtime.")]
         public string retargetProfile;
-        [Tooltip("Optional physics override name loaded from Character/Profiles/. Empty uses mapped source muscle roles and target-sized geometry.")]
-        public string genericRagdollProfile;
     }
 
     [System.Serializable]

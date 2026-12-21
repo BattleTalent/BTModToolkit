@@ -49,6 +49,12 @@ The wizard creates the initial `ItemInfoConfig`, prefixes category identifiers, 
 
 Common optional folders include `Script`, `Effect`, `FlyObj`, `SceneObj`, `HandPose`, `Wave`, `UI`, `BrokenArmor`, `ArmorProfile`, and `Action`.
 
+Character-related RetargetProfile, GenericRagdollProfile and AIPreset assets belong
+under `CharacterProfiles/`, mapped to `Character/Profiles/`. Keep ItemInfoConfig
+in `Config/`. Use Unity's Migrate Character Profiles tool for legacy Retarget
+folders or character profiles in Config; do not move their YAML or meta files
+manually.
+
 ## Choose A Nearby Example
 
 | Need | Start from |

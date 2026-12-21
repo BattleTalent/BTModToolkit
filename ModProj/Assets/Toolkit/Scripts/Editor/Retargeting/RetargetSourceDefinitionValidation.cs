@@ -95,6 +95,26 @@ namespace CrossLink.EditorTools.Retargeting
             Require(RetargetPreviewRenderer.ClosestPaths(points, Vector2.zero).Count == 0,
                 "Picking accepted a joint outside its radius.");
             checks.Add("Overlapping bone picking retains both parent and child candidates");
+
+            using (var renderer = new RetargetPreviewRenderer())
+            {
+                renderer.AdjustZoom(true, -5f);
+                Require(renderer.ZoomFor(true) < 1f && Mathf.Approximately(renderer.ZoomFor(false), 1f),
+                    "Source zoom unexpectedly affected target zoom.");
+                renderer.AdjustZoom(false, 5f);
+                Require(renderer.ZoomFor(false) > 1f && renderer.ZoomFor(true) < 1f,
+                    "Target zoom unexpectedly affected source zoom.");
+                renderer.ResetView();
+                Require(Mathf.Approximately(renderer.ZoomFor(true), 1f) &&
+                    Mathf.Approximately(renderer.ZoomFor(false), 1f),
+                    "ResetView did not restore both viewport zoom values.");
+            }
+            float smallRadius = RetargetPreviewRenderer.ViewRadius(new Bounds(Vector3.zero, Vector3.one));
+            float largeRadius = RetargetPreviewRenderer.ViewRadius(new Bounds(Vector3.zero, Vector3.one * 6f));
+            Require(largeRadius > smallRadius * 5f &&
+                Mathf.Approximately(RetargetPreviewRenderer.ViewRadius(new Bounds(Vector3.zero, Vector3.zero)), 0.1f),
+                "Per-viewport framing radius did not scale independently from each model's bounds.");
+            checks.Add("Source and target viewports frame and zoom independently while ResetView resets both");
             return checks.ToArray();
         }
 

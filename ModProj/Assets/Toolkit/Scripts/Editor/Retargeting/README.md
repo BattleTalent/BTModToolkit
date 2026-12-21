@@ -94,9 +94,10 @@ rejected. Re-export after changing the native source skeleton or setup policy.
    path or extension. The game loads it on demand rather than storing a direct
    Object reference.
 
-Drag either preview to orbit both cameras. Scroll to zoom. Frame Both resets
-the shared camera settings. Both panels use the same view scale, so different
-animal sizes are not silently normalized.
+Drag either preview to orbit both cameras together. Scroll over either preview
+to zoom that panel independently; each panel frames its own model bounds so
+source and target bones stay easy to inspect even when model sizes differ.
+Frame Both resets the shared orbit and both panel zoom levels.
 
 ## Safety And Lifetime
 
