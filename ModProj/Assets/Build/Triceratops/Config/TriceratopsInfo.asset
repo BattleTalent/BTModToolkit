@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f0360b0d473ef848b1017f1219d1ab5, type: 3}
+  m_Name: TriceratopsInfo
+  m_EditorClassIdentifier: 
+  loadOnSpawn: 1
+  storeItemInfo: []
+  sceneModInfo: []
+  propInfo: []
+  avatarInfo: []
+  skinInfo: []
+  roleModInfo:
+  - roleName: WMD_Triceratops
+    name: Triceratops
+    desc: Just a Triceratops.
+    replaceRole:
+    - Goat_Meme
+    defaultReplacement: Goat_Meme
+    weapon: 
+    leftWeapon: 
+    rightWeapon: 
+    attr: []
+    armorProfile: 
+    armorConfigs: 
+    armorConfigsRandom: 
+    disableMotionFeature: 0
+    boneBreakSound:
+      templateName: 
+      soundNames: []
+      vol: 0
+      volRandomRange: 0
+      pitchMax: 0
+      pitchMin: 0
+    hurtSound:
+      templateName: 
+      soundNames:
+      - WMD_TriceratopsHIt
+      vol: 1
+      volRandomRange: 0
+      pitchMax: 1
+      pitchMin: 0.8
+    deathSound:
+      templateName: 
+      soundNames:
+      - WMD_TriceratopsDead
+      vol: 1
+      volRandomRange: 0
+      pitchMax: 1
+      pitchMin: 0.8
+    groundSound:
+      templateName: 
+      soundNames: []
+      vol: 0
+      volRandomRange: 0
+      pitchMax: 0
+      pitchMin: 0
+    warningSound:
+      templateName: 
+      soundNames: []
+      vol: 0
+      volRandomRange: 0
+      pitchMax: 0
+      pitchMin: 0
+    attackSound:
+      templateName: 
+      soundNames:
+      - WMD_TriceratopsAttack
+      vol: 1
+      volRandomRange: 0
+      pitchMax: 1
+      pitchMin: 0.8
+    tauntSound:
+      templateName: 
+      soundNames: []
+      vol: 0
+      volRandomRange: 0
+      pitchMax: 0
+      pitchMin: 0
+    aiPresetName: 
+    retargetProfile: WMD_TriceratopsRetargetProfile
+    genericRagdollProfile: 
+  handPoseInfo: []
+  hitInfo: []
+  networkPrefabRegister: []
