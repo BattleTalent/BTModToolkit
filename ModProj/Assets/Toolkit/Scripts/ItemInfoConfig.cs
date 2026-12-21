@@ -4,6 +4,7 @@ using System.Linq;
 using UnityEditor;
 #endif
 using UnityEngine;
+using CrossLink.Retargeting;
 
 namespace CrossLink
 {
@@ -257,6 +258,7 @@ namespace CrossLink
     [System.Serializable]
     public class RoleModInfo
     {
+        [Header("Identity and Replacement")]
         [Tooltip("prefab name")]
         public string roleName;
 
@@ -272,6 +274,7 @@ namespace CrossLink
         [Tooltip("default replace NPC.")]
         public string defaultReplacement;
 
+        [Header("Humanoid Only - Weapons")]
         [Tooltip("Character's weapon. For mod weapons, use the 'addStoreItemName' from ItemInfoConfig. " +
          "If leftWeapon/rightWeapon are empty, this weapon will be used for both hands.")]
         public string weapon;
@@ -284,19 +287,21 @@ namespace CrossLink
          "For mod weapons, use the 'addStoreItemName' from ItemInfoConfig.")]
         public string rightWeapon;
 
+        [Header("Attributes")]
         [Tooltip("character's attribute, read only the first data of this array, Use default data when array length is 0.")]
         public RoleAttr[] attr;
 
+        [Header("Humanoid Only - Armor")]
         public string armorProfile;
 
         public ArmorProfile.ArmorTag[] armorConfigs;
 
         public ArmorProfile.ArmorTag[] armorConfigsRandom;
 
-        [Header("BOSS MODE: Immune to Pushback & Shows hp Bar as boss")]
+        [Header("Boss Mode: Immune to Pushback and Boss HP Bar")]
         public bool disableMotionFeature;
 
-        [Header("Sound")]
+        [Header("Sounds")]
         public SoundEffectInfo boneBreakSound;
         public SoundEffectInfo hurtSound;
         public SoundEffectInfo deathSound;
@@ -306,7 +311,14 @@ namespace CrossLink
         public SoundEffectInfo tauntSound;
 
         //BodyFragment[] bodyFragments;
-        public AIPreset aiPreset;
+        [Header("AI")]
+        public string aiPresetName;
+
+        [Header("Generic Only - Retargeting")]
+        [Tooltip("Runtime RetargetProfile name, for example WMD_DogRetargetProfile. Loaded from Character/Profiles/ at runtime.")]
+        public string retargetProfile;
+        [Tooltip("Optional physics override name loaded from Character/Profiles/. Empty uses mapped source muscle roles and target-sized geometry.")]
+        public string genericRagdollProfile;
     }
 
     [System.Serializable]
@@ -470,6 +482,7 @@ namespace CrossLink
             networkPrefabRegister = list.ToArray();
         }
 
+#if false
         [EasyButtons.Button]
         public void AIPresetSetup(GameObject prefab)
         {
@@ -618,7 +631,9 @@ namespace CrossLink
             return -1;
         }
 
-		private bool TryFindRolePrefab(string roleName, string prefix, out GameObject prefab)
+#endif
+
+        private bool TryFindRolePrefab(string roleName, string prefix, out GameObject prefab)
         {
             prefab = null;
 
