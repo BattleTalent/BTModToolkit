@@ -28,7 +28,11 @@ MonoBehaviour:
     weapon: 
     leftWeapon: 
     rightWeapon: 
-    attr: []
+    attr:
+    - hpMax: 5000
+      mpMax: 5000
+      atkMlp: 0
+      massMlp: 0
     armorProfile: 
     armorConfigs: 
     armorConfigsRandom: 
@@ -85,9 +89,8 @@ MonoBehaviour:
       volRandomRange: 0
       pitchMax: 0
       pitchMin: 0
-    aiPresetName: 
+    aiPresetName: WMD_TriceratopsAIPreset
     retargetProfile: WMD_TriceratopsRetargetProfile
-    genericRagdollProfile: 
   handPoseInfo: []
   hitInfo: []
   networkPrefabRegister: []
